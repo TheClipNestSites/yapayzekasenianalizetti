@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yapay Zeka Seni Analiz Etti</title>
+
+<style>
+body{
+    background:#121212;
+    color:white;
+    font-family:Arial,sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    margin:0;
+}
+
+.box{
+    width:90%;
+    max-width:700px;
+    background:#1e1e1e;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 0 25px rgba(0,0,0,.5);
+}
+
+input{
+    width:90%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    margin:10px 0;
+    font-size:16px;
+}
+
+button{
+    padding:12px 20px;
+    border:none;
+    border-radius:10px;
+    background:#00c853;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    opacity:.9;
+}
+
+#loading{
+    margin-top:20px;
+    display:none;
+}
+
+#result{
+    display:none;
+    text-align:left;
+    margin-top:20px;
+}
+
+.bar{
+    background:#333;
+    height:12px;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+.fill{
+    background:#00c853;
+    height:100%;
+    border-radius:10px;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+
+<h1>🤖 Yapay Zeka Seni Analiz Etti</h1>
+
+<p>İsmini yaz ve yapay zekanın senin hakkında ne düşündüğünü öğren!</p>
+
+<input id="isim" placeholder="İsmini yaz">
+
+<br>
+
+<button onclick="analiz()">Analiz Et</button>
+
+<div id="loading">
+<h3 id="durum">Analiz Başlatılıyor...</h3>
+</div>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+function rnd(min,max){
+    return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+const yorumlar = [
+"Telefonunu gereğinden fazla kontrol ediyorsun.",
+"Gece 'erken yatacağım' deyip yine geç uyuyorsun.",
+"Bir videodan başlayıp bambaşka videolara gidiyorsun.",
+"Alarmı erteleme konusunda uzmansın.",
+"Buzdolabını açıp neden açtığını unutuyorsun.",
+"Son maç dedikten sonra birkaç maç daha oynuyorsun.",
+"Bir şeyi ararken ne aradığını unutabiliyorsun.",
+"Google'a girince neden girdiğini unutuyorsun."
+];
+
+const unvanlar = [
+"Profesyonel Erteleyici",
+"Ana Karakter",
+"Gece Baykuşu",
+"İnternet Kaşifi",
+"Mizah Uzmanı",
+"NPC Avcısı",
+"Efsane Oyuncu",
+"Şanslı İnsan"
+];
+
+async function analiz(){
+
+let isim=document.getElementById("isim").value;
+
+if(!isim){
+alert("İsmini yaz 🙂");
+return;
+}
+
+document.getElementById("loading").style.display="block";
+document.getElementById("result").style.display="none";
+
+const durumlar=[
+"🧠 Beyin Dalgaları Ölçülüyor...",
+"📱 Telefon Kullanımı Tahmin Ediliyor...",
+"☕ Enerji Seviyesi Hesaplanıyor...",
+"🎮 Oyun Yeteneği Taraniyor...",
+"😂 Mizah Seviyesi Analiz Ediliyor...",
+"🚀 Sonuçlar Hazırlanıyor..."
+];
+
+for(let i=0;i<durumlar.length;i++){
+document.getElementById("durum").innerText=durumlar[i];
+await new Promise(r=>setTimeout(r,900));
+}
+
+let yaraticilik=rnd(60,100);
+let sans=rnd(50,100);
+let ana=rnd(70,100);
+let npc=rnd(1,20);
+
+let yorum=yorumlar[rnd(0,yorumlar.length-1)];
+let unvan=unvanlar[rnd(0,unvanlar.length-1)];
+
+document.getElementById("result").innerHTML=`
+
+<h2>✅ Analiz Tamamlandı</h2>
+
+<p><b>${isim}</b> için sonuçlar:</p>
+
+Yaratıcılık %${yaraticilik}
+<div class="bar">
+<div class="fill" style="width:${yaraticilik}%"></div>
+</div>
+
+Şans Seviyesi %${sans}
+<div class="bar">
+<div class="fill" style="width:${sans}%"></div>
+</div>
+
+Ana Karakter Enerjisi %${ana}
+<div class="bar">
+<div class="fill" style="width:${ana}%"></div>
+</div>
+
+NPC Olma İhtimali %${npc}
+<div class="bar">
+<div class="fill" style="width:${npc}%"></div>
+</div>
+
+<hr>
+
+<h3>🤖 Yapay Zeka Yorumu</h3>
+<p>${yorum}</p>
+
+<h3>🏆 Özel Ünvanın</h3>
+<p>${unvan}</p>
+
+<h3>📊 Günlük Tahmin</h3>
+<p>
+Telefon Kontrol Sayısı: ${rnd(80,250)}<br>
+Buzdolabını Açıp Bakma İhtimali: %${rnd(50,99)}<br>
+"5 Dakikaya Geliyorum" Gerçek Süresi: ${rnd(10,40)} dakika
+</p>
+
+<button onclick="location.reload()">
+Tekrar Dene
+</button>
+
+`;
+
+document.getElementById("result").style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>
